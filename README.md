@@ -33,7 +33,7 @@ offered to the course. Credentials and tokens are never shown.
 ## Requirements
 
 - Moodle 4.4 or later
-- local_fredkichat 1.2.0 or later
+- local_fredkichat 1.2.16 or later
 - A FredKI server (self-hosted or hosted, see above)
 
 ## Privacy
