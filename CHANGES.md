@@ -1,5 +1,9 @@
 # Changes
 
+## 2.2.3 (2026-12-16)
+
+- "Select FredKI chatbot": the status badge sits above the agent name, so long names use the full card width and wrap between words instead of being cut into pieces. The selected agent is highlighted more clearly; on phones the cards are shown one below the other.
+
 ## 2.2.2 (2026-11-13)
 
 - LICENSE file with the full GNU GPL v3 text in the plugin root.

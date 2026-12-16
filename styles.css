@@ -483,12 +483,35 @@
 }
 
 /* Clear visual status for agent variants */
+/* Badge on top, name below over the full card width, so names wrap between words only. */
 .fredkiflexagent-cardhead {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    justify-content: space-between;
-    gap: .75rem;
+    gap: .6rem;
     width: 100%;
+}
+
+.fredkiflexagent-cardhead .fredkiflexagent-statusbadge {
+    order: -1;
+}
+
+.fredkiflexagent-cardhead .fredkiflexagent-agentname {
+    width: 100%;
+    min-width: 0;
+    line-height: 1.35;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.fredkiflexagent-agentchoice input:checked + .fredkiflexagent-agentcard {
+    background: #f2f7fd;
+}
+
+.fredkiflexagent-agentchoice input:focus-visible + .fredkiflexagent-agentcard {
+    outline: 3px solid rgba(15, 111, 198, .35);
+    outline-offset: 2px;
 }
 
 .fredkiflexagent-statusbadge {
@@ -557,11 +580,7 @@
 }
 
 @media (max-width: 560px) {
-    .fredkiflexagent-cardhead {
-        display: block;
-    }
-
-    .fredkiflexagent-statusbadge {
-        margin-top: .55rem;
+    .fredkiflexagent-agentgrid {
+        grid-template-columns: 1fr;
     }
 }
