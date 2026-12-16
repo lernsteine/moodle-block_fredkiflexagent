@@ -124,16 +124,29 @@ class block_fredkiflexagent extends block_base {
             return $this->content;
         }
 
-        if ($choice['type'] === 'bot') {
-            $this->page->requires->js(new moodle_url('/local/fredkichat/launcher.php', [
-                'bot' => (int)$choice['botid'],
-                'block' => (int)$this->instance->id,
-            ]));
-            $caption = get_string('labeldesigned', 'block_fredkiflexagent');
-        } else {
-            $this->page->requires->js(new moodle_url($choice['embedurl']));
-            $caption = get_string('labeloriginal', 'block_fredkiflexagent');
+        if ($choice['type'] !== 'bot') {
+            // Selected before version 2.3.0: switch to a standard design once. The original FredKI chat is never
+            // embedded, so FredKI never receives the IP address of a user.
+            $choice = access_helper::use_moodle_chat((int)$this->page->course->id, $choice);
+            if (!$choice) {
+                if ($canconfigure) {
+                    $this->content->text = html_writer::div(
+                        get_string('standarddesignfailed', 'block_fredkiflexagent'),
+                        'alert alert-warning'
+                    );
+                }
+                return $this->content;
+            }
+            $config = $this->config ?? new stdClass();
+            $config->selection = $choice['key'];
+            unset($config->botid);
+            $this->instance_config_save($config);
         }
+        $this->page->requires->js(new moodle_url('/local/fredkichat/launcher.php', [
+            'bot' => (int)$choice['botid'],
+            'block' => (int)$this->instance->id,
+        ]));
+        $caption = get_string('labeldesigned', 'block_fredkiflexagent');
 
         $html = html_writer::div('✓ ' . get_string('chatbotready', 'block_fredkiflexagent'), 'fredkiflexagent-readyline') .
             html_writer::div(format_string($choice['name']), 'fredkiflexagent-selectedname') .

@@ -49,11 +49,17 @@ $orgunit = access_helper::get_course_orgunit((int)$course->id);
 
 if (optional_param('savechatbot', 0, PARAM_BOOL) && confirm_sesskey()) {
     $selected = required_param('selection', PARAM_RAW_TRIMMED);
-    if (!access_helper::get_choice((int)$course->id, $selected)) {
+    $choice = access_helper::get_choice((int)$course->id, $selected);
+    if (!$choice) {
         throw new moodle_exception('chatbotnotallowed', 'block_fredkiflexagent');
     }
+    // Agents without a design get a standard design, so the chat runs through Moodle.
+    $choice = access_helper::use_moodle_chat((int)$course->id, $choice);
+    if (!$choice) {
+        throw new moodle_exception('standarddesignfailed', 'block_fredkiflexagent');
+    }
     $config = $block->config ?? new stdClass();
-    $config->selection = $selected;
+    $config->selection = $choice['key'];
     unset($config->botid);
     $block->instance_config_save($config);
     redirect($courseurl, get_string('chatbotsaved', 'block_fredkiflexagent'), null, \core\output\notification::NOTIFY_SUCCESS);
@@ -138,6 +144,12 @@ if ($error !== '') {
         echo html_writer::div(html_writer::empty_tag('input', $radioattrs) . $label, 'fredkiflexagent-agentchoice');
     }
     echo html_writer::end_div();
+    if (array_filter($choices, static fn($c) => $c['status'] === 'standard')) {
+        echo html_writer::div(
+            get_string('standardhint', 'block_fredkiflexagent', $badges['standard']),
+            'fredkiflexagent-standardhint text-muted mt-3'
+        );
+    }
     echo html_writer::div(html_writer::empty_tag('input', ['type' => 'submit', 'class' => 'btn btn-primary',
         'value' => get_string('savechatbot', 'block_fredkiflexagent')]), 'mt-3');
     echo html_writer::end_tag('form');

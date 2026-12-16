@@ -38,20 +38,16 @@ offered to the course. Credentials and tokens are never shown.
 
 ## Privacy
 
-The block itself stores no personal data in Moodle. What FredKI® receives depends on the agent:
+The block itself stores no personal data in Moodle and sends none itself.
 
-- **Agent with a Moodle design** (FredKI® Chat, `local_fredkichat`): the chat runs through Moodle. The browser only
-  talks to Moodle, and Moodle sends the messages to FredKI® (`stream.php` in `local_fredkichat`). FredKI® only sees
-  the IP address of the Moodle server.
-- **Agent without a Moodle design** ("FredKI standard"): the original FredKI® chat is embedded. The browser loads it
-  directly from FredKI® as soon as the page with the block is opened, and sends the chat messages directly to
-  FredKI®. FredKI® therefore receives the real IP address of the user.
+Since version 2.3.0 every chat runs through Moodle: an agent without a Moodle design ("FredKI standard") gets a
+standard design in FredKI® Chat (`local_fredkichat`) when it is selected. The browser only talks to Moodle, and
+Moodle sends the messages to FredKI® (`stream.php` in `local_fredkichat`). FredKI® therefore only sees the IP
+address of the Moodle server, never the IP address of a user. Name, e-mail address and Moodle user id are not
+transmitted. Blocks that had selected an agent without a design before switch to the standard design the next time
+the course page is shown. The original FredKI® chat window is no longer embedded.
 
-In both cases name, e-mail address and Moodle user id are not transmitted.
-
-FredKI® keeps the messages and the IP address it sees in its chat log: 180 days by default, set per agent in
-FredKI®. Site administrators should mention this in the site's privacy notice, or use agents with a Moodle design
-if FredKI® must not receive the IP addresses of users.
+FredKI® keeps the messages in its chat log: 180 days by default, set per agent in FredKI®.
 
 ## License
 

@@ -173,18 +173,16 @@ class access_helper {
                     'name' => (string)$bot->name,
                     'status' => 'designed',
                     'available' => true,
-                    'embedurl' => '',
                 ];
                 continue;
             }
-            $embedurl = '';
+            // Agents without a design get a standard design when they are selected (see use_moodle_chat()).
+            $available = false;
             try {
                 $access = $client->get_access_token($agent['id']);
-                if ($access['token'] !== '' && $access['active']) {
-                    $embedurl = self::build_embed_url($client->get_baseurl(), $access['token']);
-                }
+                $available = $access['token'] !== '' && $access['active'];
             } catch (\moodle_exception $e) {
-                $embedurl = '';
+                $available = false;
             }
             $choices[] = [
                 'key' => 'agent:' . $agent['id'],
@@ -192,9 +190,8 @@ class access_helper {
                 'botid' => 0,
                 'agentid' => $agent['id'],
                 'name' => $agent['name'],
-                'status' => $embedurl !== '' ? 'standard' : 'unavailable',
-                'available' => $embedurl !== '',
-                'embedurl' => $embedurl,
+                'status' => $available ? 'standard' : 'unavailable',
+                'available' => $available,
             ];
         }
 
@@ -224,6 +221,31 @@ class access_helper {
     }
 
     /**
+     * The choice as it is used: an agent without a design gets a standard design in FredKI Chat.
+     *
+     * So every chat runs through Moodle and FredKI never receives the IP address of a user.
+     *
+     * @param int $courseid Course id.
+     * @param array $choice Choice from get_choice().
+     * @return array|null Choice of type "bot", null if no design could be created.
+     */
+    public static function use_moodle_chat(int $courseid, array $choice): ?array {
+        if ($choice['type'] === 'bot') {
+            return $choice;
+        }
+        try {
+            $botid = bot_helper::ensure_bot_for_agent((string)$choice['agentid'], (string)$choice['name']);
+        } catch (\moodle_exception $e) {
+            return null;
+        }
+        $orgunit = self::get_course_orgunit($courseid);
+        if ($orgunit !== '') {
+            \cache::make('block_fredkiflexagent', 'choices')->delete(sha1(\core_text::strtolower($orgunit)));
+        }
+        return self::get_choice($courseid, 'bot:' . $botid, true);
+    }
+
+    /**
      * Read the selection stored in a block instance, including the legacy "botid" setting.
      *
      * @param \stdClass|null $config Block configuration.
@@ -237,26 +259,6 @@ class access_helper {
         return $selection;
     }
 
-    /**
-     * URL of the original FredKI embed script for an agent.
-     *
-     * @param string $baseurl FredKI base URL.
-     * @param string $token Public access token.
-     * @return string
-     */
-    private static function build_embed_url(string $baseurl, string $token): string {
-        $host = parse_url($baseurl, PHP_URL_HOST);
-        $scheme = parse_url($baseurl, PHP_URL_SCHEME) ?: 'https';
-        if (!$host) {
-            return '';
-        }
-        $port = parse_url($baseurl, PHP_URL_PORT);
-        return $baseurl . '/chat/api/embed?' . http_build_query([
-            'protocol' => $scheme,
-            'host' => $host . ($port ? ':' . $port : ''),
-            'token' => $token,
-        ], '', '&');
-    }
 
     /**
      * Normalise a folder name for comparison.

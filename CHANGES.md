@@ -1,5 +1,14 @@
 # Changes
 
+## 2.3.0 (2026-12-16)
+
+- Every chat runs through Moodle. An agent without a Moodle design ("FredKI standard") gets a standard design in
+  FredKI® Chat when it is selected (default colours, no logo); administrators can change it there. Blocks that had
+  selected such an agent before switch to the standard design the next time the course page is shown.
+- The original FredKI® chat window is no longer embedded, so the browser never connects to FredKI® and FredKI® never
+  receives the IP address of a user. Privacy metadata and README updated accordingly.
+- Needs FredKI® Chat 1.2.16 or later.
+
 ## 2.2.4 (2026-12-16)
 
 - Privacy: the metadata now also names the IP address of the user. For agents without a Moodle design the browser
