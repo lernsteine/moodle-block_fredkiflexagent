@@ -1,5 +1,9 @@
 # Changes
 
+## 2.3.1 (2026-12-16)
+
+- README: the requirement is FredKI® Chat 1.2.16 or later (the README still named 1.2.0). No functional changes.
+
 ## 2.3.0 (2026-12-16)
 
 - Every chat runs through Moodle. An agent without a Moodle design ("FredKI standard") gets a standard design in
