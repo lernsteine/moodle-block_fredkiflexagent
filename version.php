@@ -25,10 +25,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_fredkiflexagent';
-$plugin->version = 2026121600;
+$plugin->version = 2026121602;
 $plugin->requires = 2024042200;
 $plugin->maturity = MATURITY_STABLE;
-$plugin->release = '2.2.3';
+$plugin->release = '2.3.0';
 $plugin->dependencies = [
-    'local_fredkichat' => 2026102900,
+    'local_fredkichat' => 2026121601,
 ];

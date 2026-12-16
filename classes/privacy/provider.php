@@ -16,86 +16,23 @@
 
 namespace block_fredkiflexagent\privacy;
 
-use core_privacy\local\metadata\collection;
-use core_privacy\local\metadata\provider as metadata_provider;
-use core_privacy\local\request\approved_contextlist;
-use core_privacy\local\request\approved_userlist;
-use core_privacy\local\request\contextlist;
-use core_privacy\local\request\core_userlist_provider;
-use core_privacy\local\request\plugin\provider as plugin_provider;
-use core_privacy\local\request\userlist;
-
 /**
  * Privacy provider for block_fredkiflexagent.
  *
- * The block stores no personal data in Moodle. For FredKI agents without a Moodle design it embeds
- * the original FredKI chat, so the browser sends chat messages directly to FredKI.
+ * The block stores no personal data and sends none itself. Since version 2.3.0 every chat runs through
+ * FredKI Chat (local_fredkichat), which declares what is sent to FredKI.
  *
  * @package    block_fredkiflexagent
  * @copyright  2026 lernsteine.com
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements core_userlist_provider, metadata_provider, plugin_provider {
+class provider implements \core_privacy\local\metadata\null_provider {
     /**
-     * Describe the transmitted data.
+     * Why the block stores no data.
      *
-     * @param collection $collection Collection to add to.
-     * @return collection
+     * @return string Language string id.
      */
-    public static function get_metadata(collection $collection): collection {
-        $collection->add_external_location_link('fredki', [
-            'message' => 'privacy:metadata:fredki:message',
-        ], 'privacy:metadata:fredki');
-        return $collection;
-    }
-
-    /**
-     * No data is stored in Moodle.
-     *
-     * @param int $userid User id.
-     * @return contextlist
-     */
-    public static function get_contexts_for_userid(int $userid): contextlist {
-        return new contextlist();
-    }
-
-    /**
-     * No data is stored in Moodle.
-     *
-     * @param userlist $userlist User list.
-     */
-    public static function get_users_in_context(userlist $userlist): void {
-    }
-
-    /**
-     * No data is stored in Moodle.
-     *
-     * @param approved_contextlist $contextlist Approved contexts.
-     */
-    public static function export_user_data(approved_contextlist $contextlist): void {
-    }
-
-    /**
-     * No data is stored in Moodle.
-     *
-     * @param \context $context Context.
-     */
-    public static function delete_data_for_all_users_in_context(\context $context): void {
-    }
-
-    /**
-     * No data is stored in Moodle.
-     *
-     * @param approved_contextlist $contextlist Approved contexts.
-     */
-    public static function delete_data_for_user(approved_contextlist $contextlist): void {
-    }
-
-    /**
-     * No data is stored in Moodle.
-     *
-     * @param approved_userlist $userlist Approved users.
-     */
-    public static function delete_data_for_users(approved_userlist $userlist): void {
+    public static function get_reason(): string {
+        return 'privacy:metadata';
     }
 }
