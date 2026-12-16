@@ -1,5 +1,11 @@
 # Changes
 
+## 2.2.4 (2026-12-16)
+
+- Privacy: the metadata now also names the IP address of the user. For agents without a Moodle design the browser
+  connects directly to FredKI®, so FredKI® receives the IP address and keeps it with the messages in its chat log
+  (180 days by default, set per agent). The README describes both cases (with and without a Moodle design).
+
 ## 2.2.3 (2026-12-16)
 
 - "Select FredKI chatbot": the status badge sits above the agent name, so long names use the full card width and wrap between words instead of being cut into pieces. The selected agent is highlighted more clearly; on phones the cards are shown one below the other.

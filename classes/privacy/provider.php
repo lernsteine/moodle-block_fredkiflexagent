@@ -29,7 +29,8 @@ use core_privacy\local\request\userlist;
  * Privacy provider for block_fredkiflexagent.
  *
  * The block stores no personal data in Moodle. For FredKI agents without a Moodle design it embeds
- * the original FredKI chat, so the browser sends chat messages directly to FredKI.
+ * the original FredKI chat, so the browser connects directly to FredKI: FredKI receives the messages and
+ * the IP address of the user. Agents with a Moodle design run through Moodle (local_fredkichat).
  *
  * @package    block_fredkiflexagent
  * @copyright  2026 lernsteine.com
@@ -44,6 +45,7 @@ class provider implements core_userlist_provider, metadata_provider, plugin_prov
      */
     public static function get_metadata(collection $collection): collection {
         $collection->add_external_location_link('fredki', [
+            'ipaddress' => 'privacy:metadata:fredki:ipaddress',
             'message' => 'privacy:metadata:fredki:message',
         ], 'privacy:metadata:fredki');
         return $collection;

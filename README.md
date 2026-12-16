@@ -38,8 +38,20 @@ offered to the course. Credentials and tokens are never shown.
 
 ## Privacy
 
-The block stores no personal data. For agents without a Moodle design the original FredKI chat is embedded,
-so the browser sends chat messages directly to FredKI.
+The block itself stores no personal data in Moodle. What FredKI® receives depends on the agent:
+
+- **Agent with a Moodle design** (FredKI® Chat, `local_fredkichat`): the chat runs through Moodle. The browser only
+  talks to Moodle, and Moodle sends the messages to FredKI® (`stream.php` in `local_fredkichat`). FredKI® only sees
+  the IP address of the Moodle server.
+- **Agent without a Moodle design** ("FredKI standard"): the original FredKI® chat is embedded. The browser loads it
+  directly from FredKI® as soon as the page with the block is opened, and sends the chat messages directly to
+  FredKI®. FredKI® therefore receives the real IP address of the user.
+
+In both cases name, e-mail address and Moodle user id are not transmitted.
+
+FredKI® keeps the messages and the IP address it sees in its chat log: 180 days by default, set per agent in
+FredKI®. Site administrators should mention this in the site's privacy notice, or use agents with a Moodle design
+if FredKI® must not receive the IP addresses of users.
 
 ## License
 
